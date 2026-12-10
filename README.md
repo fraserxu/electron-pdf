@@ -60,7 +60,7 @@ npm install electron-pdf
 Note: Starting with Electron 42, `npm install` no longer downloads the Electron binary in `postinstall` (Electron downloads itself on first run when network access and a writable `node_modules/electron` directory are available). For offline or containerized builds, prefetch the binary explicitly after installing:
 
 ```bash
-npx install-electron --no
+npx --no install-electron
 ```
 
 If you're installing as root using system-level npm (rather than a user-level install like with NVM), use the following command:
