@@ -36,8 +36,9 @@ Starting from version 4.0.x, the master branch of Electron-PDF will always align
 
 Semantic Versioning is followed, and the version numbers correspond to Electron versions as follows:
 
-- electron-pdf 40.1.x (master) => electron=40.1.0, node=24.11.1, chrome=144.0.7559.96
-- electron-pdf 25.0.x (master) => electron=25.4.0, node=16.15.0, chrome=114.0.5735.248
+- electron-pdf 45.7.x (master) => electron=45.7.0, node=24.23.0, chrome=156.0.8078.129
+- electron-pdf 40.1.x => electron=40.1.0, node=24.11.1, chrome=144.0.7559.96
+- electron-pdf 25.0.x => electron=25.4.0, node=16.15.0, chrome=114.0.5735.248
 - electron-pdf 20.0.x => electron=20.0.2, node=16.15.0, chrome=104.0.5112.81
 - electron-pdf 15.0.x => electron=15.1.1, node=16.5.0, chrome=94.0.4606.61
 - electron-pdf 10.0.x =>  electron=10.1.3, node=12.16.3, chrome=85.0.4183.121
@@ -50,10 +51,16 @@ Please note that the choice of Chromium version affects the functionality you ca
 
 ### Installation
 
-Install Electron-PDF via npm:
+Install Electron-PDF via npm (requires Node.js >= 22.12.0):
 
 ```bash
 npm install electron-pdf
+```
+
+Note: Starting with Electron 42, `npm install` no longer downloads the Electron binary in `postinstall` (Electron downloads itself on first run when network access and a writable `node_modules/electron` directory are available). For offline or containerized builds, prefetch the binary explicitly after installing:
+
+```bash
+npx install-electron --no
 ```
 
 If you're installing as root using system-level npm (rather than a user-level install like with NVM), use the following command:
