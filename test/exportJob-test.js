@@ -1,10 +1,12 @@
 import test from 'ava'
 
 import _ from 'lodash'
+import parseArgs from 'minimist'
 
 import validator from 'validator'
 
 import ExportJob from '../lib/exportJob'
+import cliOptions from '../lib/options'
 
 let job, args, options
 
@@ -14,6 +16,29 @@ test.beforeEach(() => {
     pageSize: 'Letter'
   }
   job = new ExportJob(['input'], 'output.pdf', args, options)
+})
+
+test('passes header and footer options through to printToPDF', async t => {
+  const header = '<div>Report</div>'
+  const footer = '<span class="pageNumber"></span>'
+  const args = parseArgs([
+    '--displayHeaderFooter', 'input.html', 'output.pdf',
+    '--headerTemplate', header, '--footerTemplate', footer
+  ], cliOptions)
+  const job = new ExportJob(['input.html'], 'output.pdf', args, { inMemory: true })
+  let printed
+  const webContents = {
+    printToPDF (options) {
+      printed = options
+      return Promise.resolve(Buffer.from('pdf'))
+    }
+  }
+
+  await new Promise(resolve => job._capturePDF(args, { webContents }, resolve))
+  t.deepEqual(args._, ['input.html', 'output.pdf'])
+  t.true(printed.displayHeaderFooter)
+  t.is(printed.headerTemplate, header)
+  t.is(printed.footerTemplate, footer)
 })
 
 // Construction

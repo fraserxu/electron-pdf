@@ -14,6 +14,9 @@ Options
                                false - default
   -p | --pageSize            String - Can be A3, A4, A5, Legal, Letter, Tabloid or an Object containing height and width in microns
                                "A4" - default
+  --displayHeaderFooter      Boolean - Enable PDF headers and footers.
+  --headerTemplate           String - HTML for the PDF header.
+  --footerTemplate           String - HTML for the PDF footer.
   -l | --landscape           Boolean - set this flag to print in landscape made, leave unset for portrait
   -m | --marginsType          Integer - Specify the type of margins to use
                                0 - default
