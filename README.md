@@ -315,6 +315,9 @@ available from the Electron API.  See the following options for usage.
     -e | --waitForJSEvent      String - The name of the event to wait before PDF creation
                                  'view-ready' - default
     
+    --displayHeaderFooter      Boolean - Enable PDF headers and footers.
+    --headerTemplate           String - HTML for the PDF header.
+    --footerTemplate           String - HTML for the PDF footer.
     -l | --landscape           Boolean - true for landscape, false for portrait (don't pass a string on the CLI, just the `-l` flag)
                                  false - default
     
